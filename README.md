@@ -52,7 +52,11 @@ Find examples in `test/input`. Holdings are provided in separate records and ite
 
 ### Metafacture
 
-For the metadata transformations [Metafacture](https://metafacture.org/) is used. Until the SRU opener is part of an upcoming Metafacture release (see: https://github.com/metafacture/metafacture-core/issues/510), a runner is included in the repo, which is used in the following CLI commands.
+Download the current Metafacture Distribution (9.1.0 +): https://github.com/metafacture/metafacture-core/releases
+
+The `/metafacture-core/flux.sh` (for Win: `flux.bat`) is used in the following CLI commands.
+
+`/metafacture-core/` is refering to the directory containing the distribution. Adjust to your local setting.
 
 ### DE-Sol1 Strapi
 
@@ -65,17 +69,17 @@ In order to import data into strapi and harvest the holdings from strapi,  a run
 In order to import the Aleph Data into strapi it has to be transformed to match the structure of the contentTypes in strapi. All ZDB records and records that have the property `holdingInfo`. which only ZDB records have are filtered out.
 This transformation can be run with:
 
-Test: `./metafacture-core/flux.sh flux/mab2De-Sol1Holdings_seq2strapi_test.flux`
+Test: `/metafacture-core/flux.sh -f flux/mab2De-Sol1Holdings_seq2strapi_test.flux`
 
-Prod: `./metafacture-core/flux.sh flux/mab2De-Sol1Holdings_seq2strapi_prod.flux`
+Prod: `/metafacture-core/flux.sh -f flux/mab2De-Sol1Holdings_seq2strapi_prod.flux`
 
 ### Import transformed data into strapi
 
 When the strapi instance is running you can import the result of the previous transformation with:
 
-Test: `./metafacture-core/flux.sh flux/mab2De-Sol1_strapiImport_test.flux API_TOKEN=... [PATH="holdings" PORT=... HOST=...]`
+Test: `/metafacture-core/flux.sh -f flux/mab2De-Sol1_strapiImport_test.flux -v API_TOKEN=... [-v PATH="holdings" -v PORT=... -v HOST=...]`
 
-Prod: `./metafacture-core/flux.sh flux/mab2De-Sol1_strapiImport_prod.flux API_TOKEN=... [PATH="holdings" PORT=... HOST=...]`
+Prod: `/metafacture-core/flux.sh -f flux/mab2De-Sol1_strapiImport_prod.flux -v API_TOKEN=... [-v PATH="holdings" -v PORT=... -v HOST=...]`
 
 The API key can be generated in the GUI of the strapi instance under 'Settings'.
 
@@ -94,10 +98,10 @@ This process harvests SRU holdings and processes the locally saved strapi export
 
 ### For test purposes run:
 
-`bash harvestHoldings_test.sh ./metafacture-core/flux.sh`
+`bash harvestHoldings_test.sh /metafacture-core/flux.sh`
 
 The tests use local sample files of the strapi export as well as a small sample of the SRU harvest. If you want to update the test files for SRU you have to undo the outcommenting of the initial workjflow part of `flux/zdbSru2De-Sol1Holdings_marc_test.flux`
 
 ### Transformation of strapi and SRU data for production:
 
-`bash harvestHoldings_prod.sh ./metafacture-core/flux.sh`
+`bash harvestHoldings_prod.sh /metafacture-core/flux.sh`
